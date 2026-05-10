@@ -1,0 +1,263 @@
+openapi: 3.0.3
+info:
+  title: Drug Interaction Checker API
+  version: 1.0.0
+  description: |
+    AI-powered drug interaction safety system for clinical pharmacists.
+    Uses Claude AI to analyze drug-drug interactions and provides 
+    structured severity assessments with clinical recommendations.
+  contact:
+    name: Drug Interaction Checker
+servers:
+  - url: http://localhost:5000
+    description: Local development server
+
+security:
+  - BearerAuth: []
+
+paths:
+  /api/auth/register:
+    post:
+      tags: [Authentication]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: User registered successfully
+        '400':
+          description: Invalid registration data
+
+  /api/auth/login:
+    post:
+      tags: [Authentication]
+      summary: Authenticate and receive JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: JWT token returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Invalid credentials
+
+  /api/drugs/search:
+    get:
+      tags: [Drugs]
+      summary: Search drugs by name (OpenFDA)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 2
+      responses:
+        '200':
+          description: List of matching drugs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DrugSearchResult'
+        '401':
+          description: Unauthorized
+
+  /api/drugs/check:
+    post:
+      tags: [Drugs]
+      summary: Check drug-drug interaction via AI
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InteractionCheckRequest'
+      responses:
+        '200':
+          description: Interaction check result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InteractionCheckResponse'
+        '401':
+          description: Unauthorized
+        '400':
+          description: Invalid request
+
+  /api/drugs/history:
+    get:
+      tags: [Drugs]
+      summary: Get interaction check history
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, default: 10 }
+      responses:
+        '200':
+          description: Paginated interaction history
+
+  /api/drugs/dashboard:
+    get:
+      tags: [Drugs]
+      summary: Get dashboard statistics
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Dashboard metrics
+
+  /api/patients:
+    get:
+      tags: [Patients]
+      summary: Get paginated patient list
+      security:
+        - BearerAuth: []
+      responses:
+        '200':
+          description: Paginated patients
+    post:
+      tags: [Patients]
+      summary: Create a new patient
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePatientRequest'
+      responses:
+        '201':
+          description: Patient created
+
+  /api/patients/{id}:
+    get:
+      tags: [Patients]
+      summary: Get patient with medications and history
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Patient details
+        '404':
+          description: Patient not found
+
+  /api/reports/interaction/{id}:
+    get:
+      tags: [Reports]
+      summary: Download PDF interaction report
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: PDF file download
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: Record not found
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password, fullName, role]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, minLength: 8 }
+        fullName: { type: string }
+        role: { type: string, enum: [Pharmacist, Doctor, Admin] }
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string }
+
+    LoginResponse:
+      type: object
+      properties:
+        token: { type: string }
+        email: { type: string }
+        fullName: { type: string }
+        role: { type: string }
+        expiresAt: { type: string, format: date-time }
+
+    DrugSearchResult:
+      type: object
+      properties:
+        name: { type: string }
+        genericName: { type: string }
+        ndcCode: { type: string }
+        drugClass: { type: string }
+
+    InteractionCheckRequest:
+      type: object
+      required: [drug1, drug2]
+      properties:
+        drug1: { type: string, maxLength: 200 }
+        drug2: { type: string, maxLength: 200 }
+        patientId: { type: string, format: uuid, nullable: true }
+
+    InteractionCheckResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        drug1: { type: string }
+        drug2: { type: string }
+        severity: { type: string, enum: [None, Mild, Moderate, Severe, Critical] }
+        mechanism: { type: string }
+        recommendation: { type: string }
+        patientExplanation: { type: string }
+        references: { type: array, items: { type: string } }
+        checkedAt: { type: string, format: date-time }
+        checkedBy: { type: string }
+
+    CreatePatientRequest:
+      type: object
+      required: [fullName, dateOfBirth]
+      properties:
+        fullName: { type: string }
+        dateOfBirth: { type: string, format: date }
+        medicalRecordNumber: { type: string }

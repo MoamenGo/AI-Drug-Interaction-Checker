@@ -1,0 +1,17 @@
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.csproj.AssemblyReference.cache
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.AssemblyInfoInputs.cache
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.AssemblyInfo.cs
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.csproj.CoreCompileInputs.cache
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\bin\Debug\net10.0\DrugInteractionChecker.Infrastructure.deps.json
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\bin\Debug\net10.0\DrugInteractionChecker.Infrastructure.runtimeconfig.json
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\bin\Debug\net10.0\DrugInteractionChecker.Infrastructure.dll
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\bin\Debug\net10.0\DrugInteractionChecker.Infrastructure.pdb
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\bin\Debug\net10.0\DrugInteractionChecker.Domain.dll
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\bin\Debug\net10.0\DrugInteractionChecker.Domain.pdb
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInte.4E903A9F.Up2Date
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.dll
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\refint\DrugInteractionChecker.Infrastructure.dll
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.pdb
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\DrugInteractionChecker.Infrastructure.genruntimeconfig.cache
+D:\2026\AI-Drug-Interaction-Checker\src\DrugInteractionChecker.Infrastructure\obj\Debug\net10.0\ref\DrugInteractionChecker.Infrastructure.dll

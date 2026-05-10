@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DrugInteractionChecker.API/DrugInteractionChecker.API.csproj" />
+    <Project Path="src/DrugInteractionChecker.Domain/DrugInteractionChecker.Domain.csproj" />
+    <Project Path="src/DrugInteractionChecker.Infrastructure/DrugInteractionChecker.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DrugInteractionChecker.API.Tests/DrugInteractionChecker.API.Tests.csproj" />
+    <Project Path="tests/DrugInteractionChecker.Integration.Tests/DrugInteractionChecker.Integration.Tests.csproj" />
+  </Folder>
+</Solution>
